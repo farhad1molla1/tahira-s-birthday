@@ -1,0 +1,889 @@
+/* =========================================
+   SCENE 01: SORRY.exe
+   ========================================= */
+.apology-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.2fr;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  align-items: center;
+}
+
+.apology-character-wrap {
+  text-align: center;
+}
+
+.apology-svg {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+}
+
+.char-head-group {
+  transform: translateY(6px);
+  transition: transform 520ms var(--ease-smooth);
+}
+
+.char-eyes-sad {
+  opacity: 1;
+  transition: opacity 260ms ease;
+}
+
+.char-eyes-happy {
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+.char-brow {
+  transition: transform 400ms var(--ease-smooth);
+}
+
+.char-mouth {
+  transition: d 350ms var(--ease-smooth);
+}
+
+.apology-character--happy .char-head-group {
+  transform: translateY(-2px);
+}
+
+.apology-character--happy .char-eyes-sad {
+  opacity: 0;
+}
+
+.apology-character--happy .char-eyes-happy {
+  opacity: 1;
+}
+
+.apology-character--happy .char-brow--left {
+  transform: translateY(-3px) rotate(-8deg);
+  transform-origin: 90px 88px;
+}
+
+.apology-character--happy .char-brow--right {
+  transform: translateY(-3px) rotate(8deg);
+  transform-origin: 130px 88px;
+}
+
+.alert-box {
+  background: var(--color-danger-bg);
+  border: 2px dashed var(--color-danger);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.alert-box__title {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--color-danger);
+}
+
+.alert-box__metrics {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.alert-box__metrics li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.text-danger {
+  color: var(--color-danger);
+}
+
+.alert-box__sub {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-soft-text);
+}
+
+.bengali-speech-bubble {
+  background: var(--color-cream);
+  border: var(--border-plum);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  margin-bottom: 1rem;
+}
+
+.bengali-text {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
+.bengali-text--lead {
+  font-weight: 700;
+  font-size: 1.06rem;
+  margin-bottom: 0.45rem;
+}
+
+.apology-feedback {
+  min-height: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  color: var(--color-deep-plum);
+}
+
+.apology-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.apology-continue-wrap {
+  margin-top: 1rem;
+}
+
+/* =========================================
+   SCENE 02: BIRTHDAY PROTOCOL
+   ========================================= */
+.terminal-window {
+  background: var(--color-terminal-bg);
+  color: var(--color-terminal-text);
+  border: 2.5px solid var(--color-deep-plum);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  font-family: var(--font-mono);
+}
+
+.terminal-window__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 1rem;
+  background: var(--color-terminal-bar);
+  border-bottom: 1px solid rgba(199, 180, 243, 0.25);
+}
+
+.terminal-window__title {
+  font-size: 0.78rem;
+  color: var(--color-lavender);
+}
+
+.terminal-mini-btn {
+  background: transparent;
+  color: var(--color-butter-yellow);
+  border: 1px solid var(--color-butter-yellow);
+  border-radius: var(--radius-pill);
+  padding: 0.18rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.terminal-body {
+  padding: 1.25rem;
+  min-height: 230px;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.terminal-line {
+  margin: 0 0 0.25rem;
+}
+
+.terminal-line--grant {
+  color: var(--color-butter-yellow);
+  font-weight: 700;
+  margin-top: 0.5rem;
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  background: var(--color-lavender);
+  vertical-align: middle;
+  margin-left: 3px;
+  animation: cursorBlink 1s infinite;
+}
+
+.terminal-progress-wrap {
+  padding: 0 1.25rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.terminal-progress-track {
+  flex: 1;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.terminal-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-lavender), var(--color-mint));
+  transition: width 180ms linear;
+}
+
+.terminal-progress-label {
+  font-size: 0.78rem;
+  color: var(--color-lavender);
+  min-width: 38px;
+  text-align: right;
+}
+
+.terminal-footer {
+  padding: 0 1.25rem 1.25rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* =========================================
+   SCENE 03: THE PHOTO LAB
+   ========================================= */
+.privacy-banner {
+  max-width: 680px;
+  margin: 0 auto 1.25rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-mint);
+  border: 1.5px solid var(--color-deep-plum);
+  font-size: 0.82rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.lab-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.lab-tab {
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-pill);
+  border: var(--border-plum);
+  background: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-deep-plum);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.lab-tab--active {
+  background: var(--color-butter-yellow);
+  box-shadow: var(--shadow-sticker);
+}
+
+.lab-card {
+  background: var(--color-white);
+  border: var(--border-plum);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: var(--border-soft);
+}
+
+.control-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.control-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.control-select {
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: var(--border-plum);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  background: var(--color-cream);
+  color: var(--color-deep-plum);
+}
+
+.control-value {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.ascii-stage {
+  background: #FAF6FF;
+  border: var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: auto;
+  min-height: 280px;
+}
+
+.ascii-output {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(5.5px, 1.35vw, 9.5px);
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  white-space: pre;
+  color: var(--color-deep-plum);
+  transition: opacity var(--transition-med);
+}
+
+.ascii-original {
+  max-width: 100%;
+  max-height: 360px;
+  border-radius: var(--radius-sm);
+  border: var(--border-plum);
+}
+
+.pixel-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #F6FBFF;
+  border: var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+}
+
+.pixel-canvas {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: var(--border-plum);
+}
+
+/* Polaroid Scrapbook */
+.scrapbook-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(245, 198, 222, 0.35), rgba(191, 228, 246, 0.35));
+  border: var(--border-plum);
+}
+
+.polaroid-card {
+  position: relative;
+  background: var(--color-cream);
+  border: var(--border-plum);
+  border-radius: 6px;
+  padding: 0.8rem 0.8rem 1.35rem;
+  box-shadow: var(--shadow-card);
+  transform: rotate(var(--tilt, -2deg));
+  transition: transform var(--transition-med), box-shadow var(--transition-med);
+  cursor: pointer;
+}
+
+.polaroid-card:hover,
+.polaroid-card--focused {
+  transform: rotate(0deg) scale(1.03);
+  z-index: 2;
+}
+
+.polaroid-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 66px;
+  height: 20px;
+  background: rgba(255, 233, 168, 0.85);
+  border: 1.5px solid rgba(70, 54, 83, 0.4);
+}
+
+.polaroid-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 3px;
+  border: 1.5px solid rgba(70, 54, 83, 0.25);
+  display: block;
+}
+
+.polaroid-sticker {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-deep-plum);
+  background: var(--color-butter-yellow);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  z-index: 2;
+}
+
+.polaroid-mint {
+  background: #F4FFF9;
+}
+
+.polaroid-lavender {
+  background: #F8F4FF;
+}
+
+.polaroid-lavender .polaroid-tape {
+  background: rgba(245, 198, 222, 0.85);
+  transform: translateX(-50%) rotate(3deg);
+}
+
+.polaroid-card--enter-left {
+  animation: polaroidSlideLeft 520ms var(--ease-smooth) both;
+}
+
+.polaroid-card--enter-right {
+  animation: polaroidSlideRight 580ms var(--ease-smooth) 120ms both;
+}
+
+@keyframes polaroidSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-24px) rotate(-6deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotate(var(--tilt, -2.5deg));
+  }
+}
+
+@keyframes polaroidSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px) rotate(6deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotate(var(--tilt, 2.2deg)) scale(1);
+  }
+}
+
+.polaroid-caption {
+  margin: 0.65rem 0 0;
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  text-align: center;
+  color: var(--color-deep-plum);
+}
+
+/* Duo Special Frame */
+.duo-showcase {
+  background: linear-gradient(145deg, var(--color-cream), #FFF2F8);
+  border: var(--border-plum);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+.duo-frame {
+  max-width: 440px;
+  margin: 0 auto 1.1rem;
+  padding: 0.9rem;
+  background: var(--color-white);
+  border: 2.5px solid var(--color-deep-plum);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 6px rgba(199, 180, 243, 0.45), var(--shadow-card);
+}
+
+.duo-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+
+.duo-caption {
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  max-width: 520px;
+  margin: 0.5rem auto 0;
+  color: var(--color-deep-plum);
+}
+
+/* =========================================
+   SCENE 04: FRIENDSHIP.exe AWARDS
+   ========================================= */
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 1.15rem;
+}
+
+.award-card {
+  perspective: 900px;
+  min-height: 205px;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+
+.award-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 205px;
+  transition: transform 520ms var(--ease-smooth);
+  transform-style: preserve-3d;
+}
+
+.award-card--flipped .award-card__inner {
+  transform: rotateY(180deg);
+}
+
+.award-card__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border: var(--border-plum);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.award-card__front {
+  background: var(--color-white);
+}
+
+.award-card__back {
+  background: var(--color-butter-yellow);
+  transform: rotateY(180deg);
+}
+
+.award-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: var(--border-plum);
+  background: var(--color-lavender);
+  font-size: 1.35rem;
+}
+
+.award-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 0.5rem 0 0.25rem;
+  color: var(--color-deep-plum);
+}
+
+.award-hint {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-soft-text);
+}
+
+.award-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--color-deep-plum);
+}
+
+/* =========================================
+   SCENE 05: BIRTHDAY MINI GAME
+   ========================================= */
+.cake-stage {
+  background: var(--color-white);
+  border: var(--border-plum);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.25rem;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.cake-illustration {
+  position: relative;
+  max-width: 320px;
+  margin: 0 auto;
+  padding-top: 56px;
+}
+
+.candles-row {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 18px;
+  z-index: 2;
+}
+
+.candle-btn {
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 6px 4px 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.candle-flame {
+  width: 14px;
+  height: 20px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(circle at 50% 65%, #FFF9F2 10%, #FFE9A8 45%, #FF9F68 100%);
+  border: 1.5px solid var(--color-deep-plum);
+  animation: flameFlicker 750ms ease-in-out infinite;
+  margin-bottom: 2px;
+}
+
+.candle-btn--out .candle-flame {
+  opacity: 0;
+  transform: scale(0);
+}
+
+.candle-smoke {
+  position: absolute;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(98, 88, 108, 0.35);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.candle-btn--out .candle-smoke {
+  animation: smokeRise 700ms ease-out forwards;
+}
+
+.candle-stick {
+  width: 12px;
+  height: 44px;
+  border-radius: 4px;
+  border: 2px solid var(--color-deep-plum);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-baby-blue),
+    var(--color-baby-blue) 5px,
+    var(--color-white) 5px,
+    var(--color-white) 10px
+  );
+}
+
+.cake-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cake-celebration {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-mint);
+  border: var(--border-plum);
+}
+
+.cake-celebration__msg {
+  margin: 0 0 0.85rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.cake-celebration__actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* =========================================
+   SCENE 06: THE FINAL LETTER
+   ========================================= */
+.envelope-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.envelope-wrapper {
+  width: 100%;
+  max-width: 520px;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  min-height: 280px;
+  background: var(--color-lavender);
+  border: var(--border-plum);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: min-height 450ms var(--ease-smooth);
+}
+
+.envelope__flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+  background: linear-gradient(180deg, #D5C6FA 0%, var(--color-lavender) 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 85%);
+  border-bottom: 2px solid var(--color-deep-plum);
+  transform-origin: top center;
+  transition: transform 600ms var(--ease-smooth), opacity 400ms ease;
+  z-index: 3;
+}
+
+.wax-seal {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: var(--border-plum);
+  background: var(--color-soft-pink);
+  color: var(--color-deep-plum);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  cursor: pointer;
+  z-index: 4;
+  box-shadow: var(--shadow-sticker);
+  transition: transform 350ms var(--ease-smooth), opacity 350ms ease;
+}
+
+.envelope__letter {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background: var(--color-cream);
+  border: var(--border-plum);
+  border-radius: var(--radius-sm);
+  padding: 1.5rem 1.35rem;
+  opacity: 0;
+  transform: translateY(36px) scale(0.96);
+  transition: opacity 550ms var(--ease-smooth), transform 550ms var(--ease-smooth);
+}
+
+.envelope--open .envelope__flap {
+  transform: rotateX(180deg);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.envelope--open .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.5);
+  pointer-events: none;
+}
+
+.envelope--open .envelope__letter {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.letter-flowers {
+  text-align: center;
+  color: var(--color-soft-text);
+  letter-spacing: 0.35em;
+  margin-bottom: 0.75rem;
+}
+
+.bengali-letter {
+  margin: 0;
+  font-family: var(--font-bengali);
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  line-height: 1.95;
+  white-space: pre-wrap;
+  color: var(--color-deep-plum);
+}
+
+.letter-aftermath {
+  text-align: center;
+  width: 100%;
+  max-width: 540px;
+}
+
+.final-signature {
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  color: var(--color-soft-text);
+  margin: 0 0 1rem;
+}
+
+.extras-bar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.wish-box {
+  margin-top: 1rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-butter-yellow);
+  border: var(--border-plum);
+  font-weight: 500;
+}
+
+.ascii-cake-box {
+  margin: 1rem auto 0;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-terminal-bg);
+  color: var(--color-butter-yellow);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.3;
+  display: inline-block;
+  text-align: left;
+  border: var(--border-plum);
+}

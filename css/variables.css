@@ -1,0 +1,46 @@
+:root {
+  /* Core Pastel Palette */
+  --color-lavender: #C7B4F3;
+  --color-soft-pink: #F5C6DE;
+  --color-baby-blue: #BFE4F6;
+  --color-mint: #BDEBD7;
+  --color-peach: #FFD6BE;
+  --color-butter-yellow: #FFE9A8;
+  --color-cream: #FFF9F2;
+  --color-deep-plum: #463653;
+  --color-soft-text: #62586C;
+
+  /* Semantic & Surface Variants */
+  --color-white: #FFFFFF;
+  --color-danger: #C94A6A;
+  --color-danger-bg: #FDE8EE;
+  --color-terminal-bg: #1E1826;
+  --color-terminal-bar: #2B2237;
+  --color-terminal-text: #BDEBD7;
+  --color-terminal-accent: #FFE9A8;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-bengali: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+  --font-hand: 'Caveat', cursive;
+
+  /* Radii & Borders */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --border-plum: 2px solid var(--color-deep-plum);
+  --border-soft: 1.5px solid rgba(70, 54, 83, 0.16);
+
+  /* Shadows */
+  --shadow-soft: 0 10px 28px rgba(70, 54, 83, 0.09);
+  --shadow-card: 4px 6px 0px rgba(70, 54, 83, 0.14);
+  --shadow-sticker: 2px 3px 0px var(--color-deep-plum);
+
+  /* Motion */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-smooth);
+  --transition-med: 350ms var(--ease-smooth);
+}

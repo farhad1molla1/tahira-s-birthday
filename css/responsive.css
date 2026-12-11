@@ -1,0 +1,72 @@
+/* Mobile-First Responsive Rules (360px -> 1440px) */
+
+@media (max-width: 768px) {
+  .app-header__inner {
+    flex-wrap: wrap;
+    padding: 0.55rem 0.75rem;
+  }
+
+  .scene-nav {
+    order: 3;
+    width: 100%;
+    padding-top: 0.35rem;
+  }
+
+  .apology-layout {
+    grid-template-columns: 1fr;
+    padding: 1.1rem;
+    gap: 1rem;
+  }
+
+  .apology-svg {
+    max-width: 168px;
+  }
+
+  .lab-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .scrapbook-board {
+    padding: 1rem;
+  }
+
+  .candles-row {
+    gap: 12px;
+  }
+
+  .bg-doodle--butterfly-1,
+  .bg-doodle--cloud-1 {
+    display: none;
+  }
+}
+
+@media (max-width: 430px) {
+  .app-main {
+    padding: 1rem 0.65rem 2.25rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .btn--sm {
+    width: auto;
+  }
+
+  .apology-actions .btn {
+    width: 100%;
+  }
+
+  .ascii-output {
+    font-size: 4.8px;
+  }
+
+  .envelope {
+    padding: 1rem 0.75rem;
+  }
+
+  .envelope__letter {
+    padding: 1.1rem 0.9rem;
+  }
+}

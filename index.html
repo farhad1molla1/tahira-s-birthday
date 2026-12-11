@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAHIRA.exe — A Little World, Coded With Friendship</title>
+  <meta name="description" content="A personalized interactive birthday experience for Tahira, crafted by Farhad." />
+  <meta name="theme-color" content="#FFF9F2" />
+
+  <!-- Google Fonts with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/scenes.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <!-- Global Confetti Overlay Canvas -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Floating Background Doodles -->
+  <div class="bg-decorations" aria-hidden="true">
+    <svg class="bg-doodle bg-doodle--star-1" viewBox="0 0 32 32" fill="none">
+      <path d="M16 2L19.5 12.5L30 16L19.5 19.5L16 30L12.5 19.5L2 16L12.5 12.5L16 2Z" fill="#FFE9A8" stroke="#463653" stroke-width="1.5"/>
+    </svg>
+    <svg class="bg-doodle bg-doodle--flower-1" viewBox="0 0 40 40" fill="none">
+      <circle cx="20" cy="10" r="6" fill="#F5C6DE" stroke="#463653" stroke-width="1.5"/>
+      <circle cx="29" cy="17" r="6" fill="#F5C6DE" stroke="#463653" stroke-width="1.5"/>
+      <circle cx="25" cy="28" r="6" fill="#F5C6DE" stroke="#463653" stroke-width="1.5"/>
+      <circle cx="15" cy="28" r="6" fill="#F5C6DE" stroke="#463653" stroke-width="1.5"/>
+      <circle cx="11" cy="17" r="6" fill="#F5C6DE" stroke="#463653" stroke-width="1.5"/>
+      <circle cx="20" cy="20" r="5" fill="#FFE9A8" stroke="#463653" stroke-width="1.5"/>
+    </svg>
+    <svg class="bg-doodle bg-doodle--cloud-1" viewBox="0 0 64 36" fill="none">
+      <path d="M16 30H50C55.5 30 60 25.5 60 20C60 14.8 56 10.5 50.9 10.1C48.9 4.8 43.8 1 37.8 1C30.4 1 24.3 6.8 23.8 14.1C22.9 13.7 21.9 13.5 20.8 13.5C15.4 13.5 11 17.9 11 23.3C11 27 13.1 30 16 30Z" fill="#BFE4F6" fill-opacity="0.7" stroke="#463653" stroke-width="1.5"/>
+    </svg>
+    <svg class="bg-doodle bg-doodle--sparkle-2" viewBox="0 0 28 28" fill="none">
+      <path d="M14 2C14.8 9.5 18.5 13.2 26 14C18.5 14.8 14.8 18.5 14 26C13.2 18.5 9.5 14.8 2 14C9.5 13.2 13.2 9.5 14 2Z" fill="#C7B4F3" stroke="#463653" stroke-width="1.4"/>
+    </svg>
+    <svg class="bg-doodle bg-doodle--butterfly-1" viewBox="0 0 44 36" fill="none">
+      <path d="M21 17C16 7 4 4 4 13C4 19 12 22 21 19" fill="#BDEBD7" stroke="#463653" stroke-width="1.5"/>
+      <path d="M23 17C28 7 40 4 40 13C40 19 32 22 23 19" fill="#BDEBD7" stroke="#463653" stroke-width="1.5"/>
+      <path d="M21 20C14 22 8 28 13 32C17 35 21 28 21 22" fill="#FFD6BE" stroke="#463653" stroke-width="1.5"/>
+      <path d="M23 20C30 22 36 28 31 32C27 35 23 28 23 22" fill="#FFD6BE" stroke="#463653" stroke-width="1.5"/>
+      <line x1="22" y1="12" x2="22" y2="27" stroke="#463653" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- Top Navigation & Controls Bar -->
+  <header class="app-header" role="banner">
+    <div class="app-header__inner">
+      <button
+        type="button"
+        id="brand-easter-egg"
+        class="brand-badge"
+        title="TAHIRA.exe — Click for a tiny surprise"
+        aria-label="TAHIRA.exe brand badge"
+      >
+        <span class="brand-badge__dot" aria-hidden="true"></span>
+        <span class="brand-badge__text">TAHIRA.exe</span>
+      </button>
+
+      <nav class="scene-nav" aria-label="Birthday journey scenes">
+        <ol class="scene-nav__list" id="scene-nav-list">
+          <li><button type="button" class="scene-pill" data-scene="apology">01 Sorry</button></li>
+          <li><button type="button" class="scene-pill" data-scene="protocol">02 Boot</button></li>
+          <li><button type="button" class="scene-pill" data-scene="photo-lab">03 Photos</button></li>
+          <li><button type="button" class="scene-pill" data-scene="friendship">04 Awards</button></li>
+          <li><button type="button" class="scene-pill" data-scene="cake-game">05 Cake</button></li>
+          <li><button type="button" class="scene-pill" data-scene="final-letter">06 Letter</button></li>
+        </ol>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          id="sound-toggle-btn"
+          class="icon-btn"
+          aria-pressed="false"
+          title="Toggle gentle sound effects"
+          aria-label="Toggle sound effects"
+        >
+          <span id="sound-icon" aria-hidden="true">🔇</span>
+        </button>
+        <button
+          type="button"
+          id="motion-toggle-btn"
+          class="icon-btn"
+          aria-pressed="false"
+          title="Toggle reduced motion"
+          aria-label="Toggle reduced motion"
+        >
+          <span aria-hidden="true">✨</span>
+        </button>
+        <button
+          type="button"
+          id="dev-console-btn"
+          class="icon-btn icon-btn--secret"
+          title="Secret Developer Console"
+          aria-label="Open Secret Developer Console"
+        >
+          <span aria-hidden="true">&lt;/&gt;</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Interactive Stage -->
+  <main id="app-main" class="app-main">
+    <!-- SCENE 01: SORRY.exe -->
+    <section id="scene-apology" class="scene scene--active" data-scene="apology" aria-labelledby="apology-heading">
+      <div class="scene-container">
+        <div class="window-card window-card--pink">
+          <div class="window-card__bar">
+            <div class="window-dots" aria-hidden="true">
+              <span class="dot dot--pink"></span>
+              <span class="dot dot--yellow"></span>
+              <span class="dot dot--mint"></span>
+            </div>
+            <span class="window-card__title">SORRY.exe — Emergency Apology</span>
+            <span class="sticker-tag">v1.0</span>
+          </div>
+
+          <div class="apology-layout">
+            <div class="apology-character-wrap">
+              <div id="apology-character" class="apology-character" aria-label="Cute illustrated character holding both ears with a sad, apologetic expression">
+                <svg viewBox="0 0 220 215" class="apology-svg" role="img" aria-label="Cute character holding both ears">
+                  <!-- Soft pastel halo -->
+                  <circle cx="110" cy="112" r="82" fill="#FFF9F2" stroke="#C7B4F3" stroke-width="2" stroke-dasharray="6 6"/>
+
+                  <!-- Body (shy, slightly hunched posture) -->
+                  <path d="M72 158C72 142 89 134 110 134C131 134 148 142 148 158V188H72V158Z" fill="#C7B4F3" stroke="#463653" stroke-width="3"/>
+                  <path d="M96 144L110 153L124 144" fill="none" stroke="#463653" stroke-width="2.5" stroke-linecap="round"/>
+
+                  <!-- Head + Ears + Hands Group (slightly lowered when sad, lifts when happy) -->
+                  <g class="char-head-group">
+                    <!-- Ears -->
+                    <ellipse class="char-ear char-ear--left" cx="55" cy="112" rx="15" ry="20" fill="#FFD6BE" stroke="#463653" stroke-width="3"/>
+                    <ellipse class="char-ear char-ear--right" cx="165" cy="112" rx="15" ry="20" fill="#FFD6BE" stroke="#463653" stroke-width="3"/>
+
+                    <!-- Head -->
+                    <circle cx="110" cy="102" r="47" fill="#FFE9D6" stroke="#463653" stroke-width="3"/>
+
+                    <!-- Hair & Cute Bow/Accent -->
+                    <path d="M63 97C63 63 85 45 110 45C135 45 157 63 157 97C149 79 133 71 110 71C87 71 71 79 63 97Z" fill="#463653"/>
+                    <circle cx="110" cy="47" r="7.5" fill="#F5C6DE" stroke="#463653" stroke-width="2.5"/>
+
+                    <!-- Rosy Cheeks -->
+                    <ellipse cx="79" cy="115" rx="9" ry="5" fill="#F5C6DE" opacity="0.9"/>
+                    <ellipse cx="141" cy="115" rx="9" ry="5" fill="#F5C6DE" opacity="0.9"/>
+
+                    <!-- Sad downward-looking eyes (default) -->
+                    <g class="char-eyes-sad">
+                      <!-- Left eye -->
+                      <circle cx="91" cy="102" r="7.2" fill="#FFF9F2" stroke="#463653" stroke-width="2.2"/>
+                      <circle cx="91" cy="104.5" r="4.8" fill="#463653"/>
+                      <circle cx="89" cy="102.2" r="1.8" fill="#FFF9F2"/>
+                      <!-- Subtle watery eye highlight -->
+                      <ellipse cx="92" cy="108" rx="3.2" ry="1.6" fill="#BFE4F6" opacity="0.95"/>
+
+                      <!-- Right eye -->
+                      <circle cx="129" cy="102" r="7.2" fill="#FFF9F2" stroke="#463653" stroke-width="2.2"/>
+                      <circle cx="129" cy="104.5" r="4.8" fill="#463653"/>
+                      <circle cx="127" cy="102.2" r="1.8" fill="#FFF9F2"/>
+                      <!-- Subtle watery eye highlight -->
+                      <ellipse cx="130" cy="108" rx="3.2" ry="1.6" fill="#BFE4F6" opacity="0.95"/>
+                    </g>
+
+                    <!-- Happy relieved eyes (shown after apology accepted) -->
+                    <g class="char-eyes-happy">
+                      <path d="M83 102Q91 93 99 102" fill="none" stroke="#463653" stroke-width="3.2" stroke-linecap="round"/>
+                      <path d="M121 102Q129 93 137 102" fill="none" stroke="#463653" stroke-width="3.2" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Slightly raised inner eyebrows (sad apologetic angle) -->
+                    <path class="char-brow char-brow--left" d="M82 91Q90 89 97 85" fill="none" stroke="#463653" stroke-width="2.6" stroke-linecap="round"/>
+                    <path class="char-brow char-brow--right" d="M138 91Q130 89 123 85" fill="none" stroke="#463653" stroke-width="2.6" stroke-linecap="round"/>
+
+                    <!-- Small pouting mouth (transitions to cheerful smile) -->
+                    <path id="char-mouth" class="char-mouth" d="M104 123Q110 119 116 123" fill="none" stroke="#463653" stroke-width="2.8" stroke-linecap="round"/>
+
+                    <!-- Both hands holding ears -->
+                    <g class="char-hands">
+                      <circle cx="52" cy="123" r="11.5" fill="#FFE9D6" stroke="#463653" stroke-width="3"/>
+                      <circle cx="168" cy="123" r="11.5" fill="#FFE9D6" stroke="#463653" stroke-width="3"/>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+              <span class="tagline-pill">“A little apology. A lot of chaos. A genuine friendship.”</span>
+            </div>
+
+            <div class="apology-content">
+              <div class="alert-box" role="status">
+                <p class="alert-box__title" id="apology-heading">CRITICAL BIRTHDAY ALERT!</p>
+                <ul class="alert-box__metrics">
+                  <li><span>Birthday detected:</span> <strong>YES</strong></li>
+                  <li><span>Wish delivered:</span> <strong class="text-danger">NO</strong></li>
+                  <li><span>Excuse quality:</span> <strong class="text-danger">VERY POOR</strong></li>
+                  <li><span>Friendship status:</span> <strong>UNDER INVESTIGATION</strong></li>
+                </ul>
+                <p class="alert-box__sub">Initiating emergency apology...</p>
+              </div>
+
+              <div class="bengali-speech-bubble" lang="bn">
+                <p class="bengali-text bengali-text--lead" id="apology-line-1">
+                  এই যে... একটু শোনো! আগে কানটা ধরি। 😭
+                </p>
+                <p class="bengali-text" id="apology-line-2">
+                  হ্যাঁ, জানি জানি! Birthday wish দিতে দেরি করে ফেলেছি। এখন চাইলে বকা দিতে পারো, taunt করতে পারো, চাইলে pending apology-ও রেখে দিতে পারো। কিন্তু আগে একটু মাফ করে দাও!
+                </p>
+              </div>
+
+              <div id="apology-feedback" class="apology-feedback" aria-live="polite"></div>
+
+              <div class="apology-actions" id="apology-actions">
+                <button type="button" id="btn-forgive" class="btn btn--primary" lang="bn">
+                  আচ্ছা, মাফ করলাম 😂
+                </button>
+                <button type="button" id="btn-refuse" class="btn btn--secondary" lang="bn">
+                  না, এত সহজে না! 😏
+                </button>
+              </div>
+
+              <div id="apology-continue-wrap" class="apology-continue-wrap hidden">
+                <button type="button" id="btn-to-protocol" class="btn btn--mint">
+                  Continue to Birthday Protocol →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 02: BIRTHDAY PROTOCOL -->
+    <section id="scene-protocol" class="scene" data-scene="protocol" aria-labelledby="protocol-heading" hidden>
+      <div class="scene-container scene-container--narrow">
+        <h2 id="protocol-heading" class="sr-only">Birthday Protocol Terminal</h2>
+        <div class="terminal-window">
+          <div class="terminal-window__bar">
+            <div class="window-dots" aria-hidden="true">
+              <span class="dot dot--pink"></span>
+              <span class="dot dot--yellow"></span>
+              <span class="dot dot--mint"></span>
+            </div>
+            <span class="terminal-window__title">farhad@birthday-os: ~/tahira</span>
+            <button type="button" id="btn-replay-terminal" class="terminal-mini-btn">Replay</button>
+          </div>
+
+          <div class="terminal-body" id="terminal-output" aria-live="polite"></div>
+
+          <div class="terminal-progress-wrap">
+            <div class="terminal-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="terminal-progressbar">
+              <div class="terminal-progress-fill" id="terminal-progress-fill"></div>
+            </div>
+            <span class="terminal-progress-label" id="terminal-progress-label">0%</span>
+          </div>
+
+          <div class="terminal-footer hidden" id="terminal-footer">
+            <button type="button" id="btn-enter-universe" class="btn btn--butter">
+              Enter the Birthday Universe ✨
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 03: THE PHOTO LAB -->
+    <section id="scene-photo-lab" class="scene" data-scene="photo-lab" aria-labelledby="photolab-heading" hidden>
+      <div class="scene-container">
+        <div class="scene-header">
+          <span class="scene-eyebrow">Scene 03 · Local Canvas Experiments</span>
+          <h2 id="photolab-heading" class="scene-title">The Photo Lab</h2>
+          <p class="scene-subtitle">
+            Photographs transformed through client-side Canvas code, Polaroid paper, and a little friendship magic.
+          </p>
+        </div>
+
+        <div class="privacy-banner" role="note">
+          <span aria-hidden="true">🔒</span>
+          <span>All photos are processed locally in your browser via Canvas—nothing is uploaded anywhere.</span>
+        </div>
+
+        <!-- Photo Lab Mode Tabs -->
+        <div class="lab-tabs" role="tablist" aria-label="Photo Lab Features">
+          <button type="button" class="lab-tab lab-tab--active" role="tab" aria-selected="true" data-lab-tab="ascii">
+            ASCII Portrait
+          </button>
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="pixel">
+            Pixel Reveal
+          </button>
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="scrapbook">
+            Polaroid Scrapbook
+          </button>
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="duo">
+            Farhad + Tahira
+          </button>
+        </div>
+
+        <!-- FEATURE A: ASCII PORTRAIT -->
+        <div id="lab-panel-ascii" class="lab-panel lab-panel--active" role="tabpanel">
+          <div class="lab-card">
+            <div class="lab-controls">
+              <div class="control-group">
+                <label for="ascii-photo-select" class="control-label">Photo:</label>
+                <select id="ascii-photo-select" class="control-select"></select>
+              </div>
+              <div class="control-group">
+                <button type="button" id="btn-ascii-mode" class="btn btn--sm btn--secondary">Color: Grayscale</button>
+                <button type="button" id="btn-ascii-view" class="btn btn--sm btn--secondary">Show Original</button>
+                <button type="button" id="btn-ascii-copy" class="btn btn--sm btn--mint">Copy ASCII</button>
+              </div>
+            </div>
+
+            <div class="ascii-stage">
+              <pre id="ascii-output" class="ascii-output" aria-label="Generated ASCII portrait"></pre>
+              <img id="ascii-original-img" class="ascii-original hidden" alt="Original selected portrait" />
+            </div>
+          </div>
+        </div>
+
+        <!-- FEATURE B: PIXEL REVEAL -->
+        <div id="lab-panel-pixel" class="lab-panel" role="tabpanel" hidden>
+          <div class="lab-card">
+            <div class="lab-controls">
+              <div class="control-group">
+                <label for="pixel-photo-select" class="control-label">Photo:</label>
+                <select id="pixel-photo-select" class="control-select"></select>
+              </div>
+              <div class="control-group">
+                <label for="pixel-density-range" class="control-label">Start Block Size:</label>
+                <input type="range" id="pixel-density-range" min="16" max="56" step="8" value="40" />
+                <span id="pixel-density-value" class="control-value">40px</span>
+              </div>
+              <button type="button" id="btn-pixel-replay" class="btn btn--sm btn--primary">Replay Reveal</button>
+            </div>
+
+            <div class="pixel-stage">
+              <canvas id="pixel-reveal-canvas" class="pixel-canvas" aria-label="Progressive pixel reveal canvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEATURE C: DIGITAL POLAROID SCRAPBOOK -->
+        <div id="lab-panel-scrapbook" class="lab-panel" role="tabpanel" hidden>
+          <div class="scrapbook-board" id="scrapbook-board">
+            <!-- Populated by photo-lab.js -->
+          </div>
+        </div>
+
+        <!-- FEATURE D: FARHAD + TAHIRA SPECIAL PHOTO -->
+        <div id="lab-panel-duo" class="lab-panel" role="tabpanel" hidden>
+          <div class="duo-showcase" id="duo-showcase">
+            <!-- Populated by photo-lab.js -->
+          </div>
+        </div>
+
+        <div class="scene-footer-nav">
+          <button type="button" class="btn btn--secondary" data-nav="protocol">← Back</button>
+          <button type="button" class="btn btn--primary" id="btn-to-friendship">Next: Friendship Awards →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 04: FRIENDSHIP.exe -->
+    <section id="scene-friendship" class="scene" data-scene="friendship" aria-labelledby="friendship-heading" hidden>
+      <div class="scene-container">
+        <div class="scene-header">
+          <span class="scene-eyebrow">Scene 04 · Official Recognition</span>
+          <h2 id="friendship-heading" class="scene-title">FRIENDSHIP.exe</h2>
+          <p class="scene-subtitle">
+            Tap or click each award card to reveal the official citation.
+          </p>
+        </div>
+
+        <div class="awards-grid" id="awards-grid">
+          <!-- Populated by friendship.js -->
+        </div>
+
+        <div class="scene-footer-nav">
+          <button type="button" class="btn btn--secondary" data-nav="photo-lab">← Back</button>
+          <button type="button" class="btn btn--primary" id="btn-to-cake">Next: Birthday Mini Game →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 05: BIRTHDAY MINI GAME -->
+    <section id="scene-cake-game" class="scene" data-scene="cake-game" aria-labelledby="cake-heading" hidden>
+      <div class="scene-container scene-container--narrow">
+        <div class="scene-header">
+          <span class="scene-eyebrow">Scene 05 · Make a Wish</span>
+          <h2 id="cake-heading" class="scene-title">Blow Out the Candles!</h2>
+          <p class="scene-subtitle" id="cake-counter">
+            Tap each candle flame to blow it out: <strong id="candles-remaining">5</strong> left
+          </p>
+        </div>
+
+        <div class="cake-stage">
+          <div class="cake-illustration" id="cake-illustration">
+            <!-- Candles rendered interactively above the SVG cake -->
+            <div class="candles-row" id="candles-row" role="group" aria-label="Birthday candles"></div>
+
+            <!-- Custom Pastel Tiered Cake SVG -->
+            <svg viewBox="0 0 320 200" class="cake-svg" role="img" aria-label="Illustrated pastel birthday cake">
+              <!-- Plate -->
+              <ellipse cx="160" cy="182" rx="142" ry="14" fill="#BFE4F6" stroke="#463653" stroke-width="3"/>
+              <!-- Bottom Tier -->
+              <rect x="44" y="114" width="232" height="66" rx="16" fill="#F5C6DE" stroke="#463653" stroke-width="3"/>
+              <!-- Bottom Frosting Drip -->
+              <path d="M44 128 Q64 144 84 128 T124 128 T164 128 T204 128 T244 128 T276 128 V114 H44 Z" fill="#FFF9F2" stroke="#463653" stroke-width="2.5"/>
+              <!-- Top Tier -->
+              <rect x="78" y="64" width="164" height="54" rx="14" fill="#C7B4F3" stroke="#463653" stroke-width="3"/>
+              <!-- Top Frosting Drip -->
+              <path d="M78 78 Q96 92 114 78 T150 78 T186 78 T222 78 T242 78 V64 H78 Z" fill="#FFE9A8" stroke="#463653" stroke-width="2.5"/>
+              <!-- Cute Sprinkles -->
+              <circle cx="96" cy="154" r="4" fill="#BDEBD7" stroke="#463653" stroke-width="1.5"/>
+              <circle cx="160" cy="158" r="4" fill="#FFE9A8" stroke="#463653" stroke-width="1.5"/>
+              <circle cx="224" cy="152" r="4" fill="#BFE4F6" stroke="#463653" stroke-width="1.5"/>
+              <circle cx="128" cy="100" r="3.5" fill="#F5C6DE" stroke="#463653" stroke-width="1.5"/>
+              <circle cx="192" cy="100" r="3.5" fill="#BDEBD7" stroke="#463653" stroke-width="1.5"/>
+            </svg>
+          </div>
+
+          <div id="cake-celebration" class="cake-celebration hidden" aria-live="polite">
+            <p class="cake-celebration__msg">Finally! At least ekta kaaj thik moto korle. 😂</p>
+            <div class="cake-celebration__actions">
+              <button type="button" id="btn-relight-candles" class="btn btn--sm btn--secondary">Relight Candles</button>
+              <button type="button" id="btn-to-letter" class="btn btn--primary">Open Final Letter →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="scene-footer-nav">
+          <button type="button" class="btn btn--secondary" data-nav="friendship">← Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 06: THE FINAL LETTER -->
+    <section id="scene-final-letter" class="scene" data-scene="final-letter" aria-labelledby="letter-heading" hidden>
+      <div class="scene-container scene-container--narrow">
+        <div class="scene-header">
+          <span class="scene-eyebrow">Scene 06 · For Tahira</span>
+          <h2 id="letter-heading" class="scene-title">The Final Letter</h2>
+        </div>
+
+        <div class="envelope-stage">
+          <button type="button" id="btn-open-envelope" class="btn btn--primary btn--lg">
+            Enough nonsense. One last thing...
+          </button>
+
+          <div id="envelope-wrapper" class="envelope-wrapper" aria-label="Decorative pastel envelope">
+            <div class="envelope" id="envelope">
+              <div class="envelope__back"></div>
+              <div class="envelope__letter" id="letter-card" aria-live="polite">
+                <div class="letter-flowers" aria-hidden="true">✿ ✦ ✿</div>
+                <pre id="exact-bengali-letter" class="bengali-letter" lang="bn"></pre>
+              </div>
+              <div class="envelope__front"></div>
+              <div class="envelope__flap"></div>
+              <button
+                type="button"
+                id="wax-seal-egg"
+                class="wax-seal"
+                title="Click the wax seal"
+                aria-label="Decorative wax seal"
+              >
+                T
+              </button>
+            </div>
+          </div>
+
+          <div id="letter-aftermath" class="letter-aftermath hidden">
+            <p class="final-signature">
+              Made with friendship, creativity, and a slightly delayed apology.
+            </p>
+
+            <div class="extras-bar">
+              <button type="button" id="btn-wish-generator" class="btn btn--sm btn--butter">
+                ✨ Tiny Wish Generator
+              </button>
+              <button type="button" id="btn-ascii-cake-toggle" class="btn btn--sm btn--secondary">
+                🎂 ASCII Cake
+              </button>
+              <button type="button" id="btn-replay-all" class="btn btn--sm btn--mint">
+                ↺ Replay Journey
+              </button>
+            </div>
+
+            <div id="wish-box" class="wish-box hidden" aria-live="polite"></div>
+            <pre id="ascii-cake-box" class="ascii-cake-box hidden" aria-label="Animated ASCII Birthday Cake"></pre>
+          </div>
+        </div>
+
+        <div class="scene-footer-nav">
+          <button type="button" class="btn btn--secondary" data-nav="cake-game">← Back</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Secret Developer Console Modal -->
+  <div id="dev-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="dev-modal-title">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__card">
+      <div class="modal__header">
+        <h3 id="dev-modal-title">Secret Developer Console</h3>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close developer console">✕</button>
+      </div>
+      <pre class="dev-console-code"><code>friendship.status = "NOT NULL";
+friendship.tolerationLevel = Infinity;
+console.log("Happy Birthday, Tahira!");</code></pre>
+      <p class="modal__note">
+        Motto: “Not just a birthday wish. A little world, coded with friendship.”
+      </p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="app-toast" class="app-toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
